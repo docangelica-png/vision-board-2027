@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Vision Board 2027</title>
+<style>
+  body {
+    margin: 0;
+    padding: 15px;
+    background-color: #f7f3ee;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    height: 95vh;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  #tablero-corcho {
+    flex: 3;
+    background-image: url('corcho.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+  }
+  #bandeja-fotos {
+    flex: 1.2;
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow-y: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-content: flex-start;
+    justify-content: center;
+  }
+  h3 {
+    width: 100%;
+    text-align: center;
+    color: #5c4033;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 16px;
+  }
+  .recorte {
+    width: 155px;
+    height: auto;
+    object-fit: contain;
+    cursor: grab;
+    transition: transform 0.1s;
+    user-select: none;
+    touch-action: none;
+  }
+  .recorte-vertical {
+    width: 95px;
+    height: auto;
+    object-fit: contain;
+    cursor: grab;
+    transition: transform 0.1s;
+    user-select: none;
+    touch-action: none;
+    margin: 5px;
+  }
+  .recorte:active, .recorte-vertical:active {
+    cursor: grabbing;
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+  <div id="tablero-corcho"></div>
+
+  <div id="bandeja-fotos">
+    <h3>Arrastra tus deseos al tablero</h3>
+    <img src="AHORRO.png" class="recorte">
+    <img src="carro.png" class="recorte">
+    <img src="casa.png" class="recorte">
+    <img src="ESTUDIO.png" class="recorte">
+    <img src="PASAPORTE.png" class="recorte">
+    <img src="PAZ.png" class="recorte">
+    <img src="trabajo.png" class="recorte">
+    <img src="viaje.png" class="recorte">
+    <img src="14_Novia.png" class="recorte-vertical">
+    <img src="NOVIO.png" class="recorte-vertical">
+  </div>
+
+<script>
+  const fotos = document.querySelectorAll('.recorte, .recorte-vertical');
+  let fotoActiva = null;
+  let offsetX = 0, offsetY = 0;
+
+  fotos.forEach(foto => {
+    foto.addEventListener('pointerdown', e => {
+      fotoActiva = foto;
+      const rect = foto.getBoundingClientRect();
+      offsetX = e.clientX - rect.left;
+      offsetY = e.clientY - rect.top;
+      
+      foto.style.position = 'fixed';
+      foto.style.left = rect.left + 'px';
+      foto.style.top = rect.top + 'px';
+      
+      if (foto.classList.contains('recorte-vertical')) {
+        foto.style.width = '145px';
+      } else {
+        foto.style.width = '245px';
+      }
+      
+      foto.style.zIndex = 1000;
+      document.body.appendChild(foto);
+      foto.setPointerCapture(e.pointerId);
+    });
+
+    foto.addEventListener('pointermove', e => {
+      if (!fotoActiva) return;
+      fotoActiva.style.left = (e.clientX - offsetX) + 'px';
+      fotoActiva.style.top = (e.clientY - offsetY) + 'px';
+    });
+
+    foto.addEventListener('pointerup', () => {
+      if (fotoActiva) {
+        fotoActiva.style.zIndex = 10;
+        fotoActiva = null;
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
